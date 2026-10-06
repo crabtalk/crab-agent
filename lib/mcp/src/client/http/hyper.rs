@@ -59,6 +59,7 @@ impl HttpTransport {
         let body = serde_json::to_vec(&msg)?;
         let mut builder = Request::post(self.url.as_str())
             .header("host", self.host.as_str())
+            .header("user-agent", super::USER_AGENT)
             .header("content-type", "application/json")
             .header("accept", "application/json, text/event-stream");
         if let Some(auth) = self.auth.as_deref() {
@@ -116,6 +117,7 @@ impl HttpTransport {
         let body = serde_json::to_vec(&msg)?;
         let mut builder = Request::post(self.url.as_str())
             .header("host", self.host.as_str())
+            .header("user-agent", super::USER_AGENT)
             .header("content-type", "application/json");
         if let Some(auth) = self.auth.as_deref() {
             builder = builder.header("authorization", auth);

@@ -18,6 +18,7 @@ impl HttpTransport {
     pub fn new(url: &str, auth: Option<String>) -> Self {
         Self {
             client: reqwest::Client::builder()
+                .user_agent(super::USER_AGENT)
                 .timeout(REQUEST_TIMEOUT)
                 .build()
                 .expect("crabtalk-mcp: failed to build reqwest client"),
