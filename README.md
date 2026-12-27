@@ -1,58 +1,17 @@
-# Crabtalk
+# crab-agent (archived)
 
-[![Crates.io][crates-badge]][crates]
-[![Docs][docs-badge]][docs]
-[![Discord][discord-badge]][discord]
+This repository is an archived prototype of an earlier embedded agent daemon (`crabtalkd`) and is no longer maintained.
 
-> [!WARNING]
-> **Heavy refactor in progress.** The CLI is being redesigned and is not in
-> the tree yet. Crate layout and APIs are moving with it — treat anything
-> written about internals as out of date until this settles.
+**CrabTalk has moved to [crabtalk/crabtalk](https://github.com/crabtalk/crabtalk)** — make MCP Apps your AI agents share, built in Rust and WebAssembly with SQLite storage.
 
-**Agent daemon.** Runs agents, dispatches tools, connects to MCP servers.
-Start it, talk to it, extend it with packages.
+- **Repository:** [github.com/crabtalk/crabtalk](https://github.com/crabtalk/crabtalk)
+- **Website & docs:** [crabtalk.ai](https://crabtalk.ai) · [Documentation](https://crabtalk.ai/docs)
+- **Crates.io:** [`crabtalk`](https://crates.io/crates/crabtalk)
+- **Install the CLI:** `curl -fsSL https://crabtalk.ai/install.sh | sh` or `cargo install crabtalk`
+- **Discord:** [discord.gg/yGZDYnwbx6](https://discord.gg/yGZDYnwbx6)
 
-```bash
-cargo install crabup   # the version manager
-crabup install         # crabtalk itself
-crabtalkd              # run the daemon
-```
-
-See the [installation guide][install] for details.
-
-Config reference: [`crates/store/src/config/`](crates/store/src/config/).
-
-## How It Works
-
-The daemon owns no tools of its own. Shell, file access, skills and session
-search are [harnesses](docs/src/spec/harness.md) an agent declares — one RV64
-ELF each, reaching only what that declaration granted. MCP is a capability,
-not a harness: calling another program is not shaping an agent.
-
-[Apps](apps/) are agent-powered experiences and standalone services
-built on top of the daemon — independent binaries that connect via
-auto-discovery.
-
-## Learn More
-
-- [The Crabtalk Book][book] — architecture and design RFCs
-- [Architecture](docs/src/arch.md) — harnesses, capabilities, and where a thing goes
-- [Contributing](CONTRIBUTING.md) — architecture, layering, and data flow
+The archived source code remains available in this repository's tree and git history.
 
 ## License
 
 Apache-2.0
-
-<!-- badges -->
-
-[crates-badge]: https://img.shields.io/crates/v/crabtalk.svg
-[crates]: https://crates.io/crates/crabtalk
-[docs-badge]: https://img.shields.io/badge/docs-crabtalk.ai-blue
-[docs]: https://crabtalk.ai/docs/crabtalk
-[discord-badge]: https://img.shields.io/discord/1481168707391852659?label=discord
-[discord]: https://discord.gg/XxyxfNX3Fn
-
-<!-- docs -->
-
-[book]: https://crabtalk.github.io/crabtalk
-[install]: https://crabtalk.ai/docs/crabtalk/installation
