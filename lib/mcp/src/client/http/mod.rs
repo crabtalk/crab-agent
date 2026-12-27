@@ -1,6 +1,8 @@
 //! HTTP transport for JSON-RPC — exactly one backend is compiled in via
 //! the mutually-exclusive `hyper` / `reqwest` crate features.
 
+const USER_AGENT: &str = concat!("crabtalk-mcp/", env!("CARGO_PKG_VERSION"));
+
 #[cfg(feature = "hyper")]
 mod hyper;
 #[cfg(feature = "reqwest")]

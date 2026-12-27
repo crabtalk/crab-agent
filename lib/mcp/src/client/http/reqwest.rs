@@ -18,6 +18,10 @@ impl HttpTransport {
     pub fn new(url: &str, auth: Option<String>) -> Self {
         Self {
             client: reqwest::Client::builder()
+                // The workspace enables HTTP/1, not reqwest's HTTP/2 feature.
+                // Avoid negotiating h2 with TLS peers when it cannot be used.
+                .http1_only()
+                .user_agent(super::USER_AGENT)
                 .timeout(REQUEST_TIMEOUT)
                 .build()
                 .expect("crabtalk-mcp: failed to build reqwest client"),
